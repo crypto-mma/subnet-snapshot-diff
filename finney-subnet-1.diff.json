@@ -1,0 +1,915 @@
+{
+  "status": "ok",
+  "mode": "live",
+  "network": "finney",
+  "netuid": 1,
+  "endpoint": "wss://archive.chain.opentensor.ai:443",
+  "captured_at_utc": "2026-12-03T17:58:16+00:00",
+  "finalized_head": {
+    "height": 9643040,
+    "hash": "0x3186da17e7a3bc438e5482914da7234a613bd629f51caf1e9b3962353cd5016c"
+  },
+  "before": {
+    "height": 9592562,
+    "hash": "0x9f208429266feb2480d55105f100cd7f9c1977fd488b3ef852dfad868051aa22",
+    "rows": 256,
+    "membership_evidence": {
+      "source": "SubtensorModule.SubnetworkN",
+      "block_hash": "0x9f208429266feb2480d55105f100cd7f9c1977fd488b3ef852dfad868051aa22",
+      "member_count": 256
+    },
+    "permits_true": 10,
+    "permits_false": 246,
+    "permits_unknown": 0,
+    "storage_cross_checked": true
+  },
+  "after": {
+    "height": 9642956,
+    "hash": "0x6d646ea38e435aa5027cfcafbf205f701813a6431c87f4b39977ead02f2dfe8a",
+    "rows": 256,
+    "membership_evidence": {
+      "source": "SubtensorModule.SubnetworkN",
+      "block_hash": "0x6d646ea38e435aa5027cfcafbf205f701813a6431c87f4b39977ead02f2dfe8a",
+      "member_count": 256
+    },
+    "permits_true": 10,
+    "permits_false": 246,
+    "permits_unknown": 0,
+    "storage_cross_checked": true
+  },
+  "counts": {
+    "hotkeys_added": 55,
+    "hotkeys_removed": 55,
+    "uid_replacements": 58,
+    "hotkey_uid_moves": 3,
+    "validator_permit_changes": 0,
+    "unknown_validator_permits": 0
+  },
+  "changes": {
+    "hotkeys_added": [
+      {
+        "uid": 105,
+        "hotkey": "5C84ydPwz1NB8BRLjDUh6HuyKgdASJQwps8EHBhoC7ykpVHM",
+        "validator_permit": false
+      },
+      {
+        "uid": 154,
+        "hotkey": "5CAh4WoWRvaVfvYKrCmB698BvaaE5Vi234mdDoWXQ5o2bE9z",
+        "validator_permit": false
+      },
+      {
+        "uid": 55,
+        "hotkey": "5CDGTG3KDfsbaWTcagrer6HmxP6nNJVybSvUoTNF2dh45rFk",
+        "validator_permit": false
+      },
+      {
+        "uid": 93,
+        "hotkey": "5CFp46zNtdmkVBaWDrzVuUsBcq5Y4uprtjEZpynpzL2WbRgF",
+        "validator_permit": false
+      },
+      {
+        "uid": 220,
+        "hotkey": "5CPLx9hYxqLKrvUpQuXHkX1e9RjE7ma6twQwYKScLxG2xLFK",
+        "validator_permit": false
+      },
+      {
+        "uid": 43,
+        "hotkey": "5CS66yhPcdkT4uNZ5zRtGK4PtHTjfjggdQ9RVvHMKn767B4e",
+        "validator_permit": false
+      },
+      {
+        "uid": 62,
+        "hotkey": "5CUNvAanVCc4eLPv17m4tyth3fhRikhb5bvSagEeW1YuWD5g",
+        "validator_permit": false
+      },
+      {
+        "uid": 0,
+        "hotkey": "5CXzzHm1PJaiqLLEucFiwCJwJ4Dp5z7pVQvHNPRwyYGxmBk1",
+        "validator_permit": false
+      },
+      {
+        "uid": 20,
+        "hotkey": "5CrGzSx4w9gtGB2Au7Da8UkoEgH4rbHJPrMtJtq8W3knqNGW",
+        "validator_permit": false
+      },
+      {
+        "uid": 173,
+        "hotkey": "5D7QS5HzsBgzgjNZfj1cZ7kokr3cucwoxPTX6MSk7tA6VwCq",
+        "validator_permit": false
+      },
+      {
+        "uid": 102,
+        "hotkey": "5DAdEGyaX6NUMTwQ56vNsUshN5m7TN5VEMvUx2nFCr6VcR2t",
+        "validator_permit": false
+      },
+      {
+        "uid": 234,
+        "hotkey": "5DD1Xyirx3bzAHTiWHw5uKepyfRZcy2ASaRGN7JwJgDDtM2e",
+        "validator_permit": false
+      },
+      {
+        "uid": 182,
+        "hotkey": "5DDHArUHXLHze9aDWmxMawcdzA4niGCEYLwXSAGPnP9a556c",
+        "validator_permit": false
+      },
+      {
+        "uid": 65,
+        "hotkey": "5DRgDwMD6mQC9ThdX1kDafRPWoQARXy639HS85creXQCYB2W",
+        "validator_permit": false
+      },
+      {
+        "uid": 221,
+        "hotkey": "5DSd1WtciQsHw39UXCtxjagJyJMntTfVue5U6k8mTwzN89Mt",
+        "validator_permit": false
+      },
+      {
+        "uid": 151,
+        "hotkey": "5Da4yLAAjSnGqztNA9kC179V7AsNGAVWnQdhJVArmBJxDJwK",
+        "validator_permit": false
+      },
+      {
+        "uid": 79,
+        "hotkey": "5DcMzPAmC7ZHzJxp5DqPbWs9NSisazA7dcKNEjsEF2GHhkrX",
+        "validator_permit": false
+      },
+      {
+        "uid": 42,
+        "hotkey": "5DcRDjfXPQ3s1Yi7hy36cyMVRFYLzqyUNGHvfjMjfwRZqtw4",
+        "validator_permit": false
+      },
+      {
+        "uid": 80,
+        "hotkey": "5DfN5jCrdbuKpTfcHQjdo6F1mP3F8eymydYHVaWzYWPecR3L",
+        "validator_permit": false
+      },
+      {
+        "uid": 121,
+        "hotkey": "5DtMRSFUgywkEPiiXsfZVUkijPhrhCf5Hu5GA6QRuAbwi3es",
+        "validator_permit": false
+      },
+      {
+        "uid": 170,
+        "hotkey": "5Dz6FfFtdLWrTWX5qEoHioHTZTdVDc25JnrGW6iMnS6spT1u",
+        "validator_permit": false
+      },
+      {
+        "uid": 74,
+        "hotkey": "5E2EEY1iomQUutaQsF9iVYA91HUFTB5AisAYQj3J1vWdeimK",
+        "validator_permit": false
+      },
+      {
+        "uid": 129,
+        "hotkey": "5E53J1CC6JYt1d2n3SnrdQ52GMfxB7dqoWT2bmLh2oZhZu3R",
+        "validator_permit": false
+      },
+      {
+        "uid": 77,
+        "hotkey": "5E6kmEU1a6zg4jzzBn5LoTYA3p1Meb5Bg9QiWVqXReGwKHtm",
+        "validator_permit": false
+      },
+      {
+        "uid": 115,
+        "hotkey": "5EFKVLSaajLHeBw1kbwm9T8MrEoUtNbH6dZcnKvAoQQgz2cd",
+        "validator_permit": false
+      },
+      {
+        "uid": 38,
+        "hotkey": "5EPjp9t8rWRA3A3o4z1fcSCM5wcEnYfSxZ28kN8GGSrwq7pp",
+        "validator_permit": false
+      },
+      {
+        "uid": 61,
+        "hotkey": "5EecjddV2ePhmz5xMioLt2kw6Ufrzjjk3QdTrGc94oPDMLaN",
+        "validator_permit": false
+      },
+      {
+        "uid": 72,
+        "hotkey": "5EtD5NCfDieSFGFazoAWyEiY2r3ZdUjG162VTtggGHtxbXCV",
+        "validator_permit": false
+      },
+      {
+        "uid": 161,
+        "hotkey": "5EvbWNfkCwo2VSBbyuwnP3ts2fv7stsVnjYD5B7h6u9W3xR7",
+        "validator_permit": false
+      },
+      {
+        "uid": 210,
+        "hotkey": "5FWMUiJyMu98ipkZAzyG83jFTAqQyhsQ3qPXR4dnH9H2ettP",
+        "validator_permit": false
+      },
+      {
+        "uid": 33,
+        "hotkey": "5FcGMHb9xgNGnoya8bd2Zxm99y2zu83w4sk2YKzyUwrohjwd",
+        "validator_permit": false
+      },
+      {
+        "uid": 120,
+        "hotkey": "5FgiV7Jchmha3oUTdYna9DQQXew1WwTRNR9ah72RFP7S47yC",
+        "validator_permit": false
+      },
+      {
+        "uid": 169,
+        "hotkey": "5Fgti9YeKEbX7BzrzRrcp7FXk1pNzrTwoTxU2DrQP7B1czFx",
+        "validator_permit": false
+      },
+      {
+        "uid": 213,
+        "hotkey": "5FhZdhmHgK16pDEwHgoBVNFp5Ws9UPb77ktGMdsAM73LYxDS",
+        "validator_permit": false
+      },
+      {
+        "uid": 227,
+        "hotkey": "5FjRTgVXhRkyUvJhKexbpfiQTrGUwpTaAELq7aEz2WRDMC8w",
+        "validator_permit": false
+      },
+      {
+        "uid": 196,
+        "hotkey": "5FpMsA42rvsf2URoTWwyCUKeS29MqXkEBbcQpcWz3XVUhrLN",
+        "validator_permit": false
+      },
+      {
+        "uid": 15,
+        "hotkey": "5G1wUywyL6vrdL6enyFYNdpfmanyn4jmFtvh28BRaq6YnS4r",
+        "validator_permit": false
+      },
+      {
+        "uid": 97,
+        "hotkey": "5G6BQG2TxUZdZYn9LZheH6NnfCE7UpnsRP8NR9vmnakF3A1K",
+        "validator_permit": false
+      },
+      {
+        "uid": 82,
+        "hotkey": "5GHUKi26Cx9TB3vkZA13YjUGu2oNoMF6hmE3rYRRwFBUja6K",
+        "validator_permit": false
+      },
+      {
+        "uid": 17,
+        "hotkey": "5GeRX9JRw63gpDmm5pyxUChQFQiqPWf3b1M5kteirYGQoEtQ",
+        "validator_permit": false
+      },
+      {
+        "uid": 172,
+        "hotkey": "5GgP43LGUGZejKtqGRvYXfejt1xrGdwcHrgdDveKAYwLs9Cm",
+        "validator_permit": false
+      },
+      {
+        "uid": 101,
+        "hotkey": "5GnNdb9uKCkVDuAqZ6WkJbWPcouvwizTXKCPwhr826Uyj9My",
+        "validator_permit": false
+      },
+      {
+        "uid": 159,
+        "hotkey": "5Gpc69DYfunoa9ideBV2D3PFPpvMt9Ldp5fwxq9Bw35tFEzJ",
+        "validator_permit": false
+      },
+      {
+        "uid": 73,
+        "hotkey": "5Gq8uwzEs5sYW65GC1edz2WCsF71PEqMo4VkEqG14vNiu75o",
+        "validator_permit": false
+      },
+      {
+        "uid": 217,
+        "hotkey": "5H6eASg3JShwjRjoSrs3vWTwh8KpYykPVwJo19fCQqMvizg5",
+        "validator_permit": false
+      },
+      {
+        "uid": 241,
+        "hotkey": "5H9ExSGeCVAmARUAqN8Jb99S3WiQ1QURMn5AkZz1JruqssDC",
+        "validator_permit": false
+      },
+      {
+        "uid": 87,
+        "hotkey": "5HErWFRppEMWJAdCPmdSvj75xXBvksEoT38B31rrkHPYtxHi",
+        "validator_permit": false
+      },
+      {
+        "uid": 88,
+        "hotkey": "5HHMsnTrZvB75h8YVDJQ2mj2JNSS7Cdo2Ros1RUr2tF78imk",
+        "validator_permit": false
+      },
+      {
+        "uid": 146,
+        "hotkey": "5HRJaxi8Ha6WeYnJTV9Xysz5gyzshAhLQC1DgZDHCH3s6vkY",
+        "validator_permit": false
+      },
+      {
+        "uid": 89,
+        "hotkey": "5HTY8NuTYVatF9geqKugguthZfsLouVSfp6WRWaqJAxrsTUy",
+        "validator_permit": false
+      },
+      {
+        "uid": 59,
+        "hotkey": "5HVxEHx1z22bo25FGoar2HKBzwxd7xm5ey7gSSn2toxi1tGW",
+        "validator_permit": false
+      },
+      {
+        "uid": 58,
+        "hotkey": "5HYz2rgi9JaZjfkd6qcYCQLe2UNccnQ6ivzRK4YjAtC8967f",
+        "validator_permit": false
+      },
+      {
+        "uid": 200,
+        "hotkey": "5HZAkr3T8Fjz7WK1Q5LqqbZ7JJTF7pXHH2z3GcwE8Mi9szCz",
+        "validator_permit": false
+      },
+      {
+        "uid": 104,
+        "hotkey": "5HbRfsbTigF8pv8h9nMsLHtJed2f83XiudNjAbGzMUswk1VQ",
+        "validator_permit": false
+      },
+      {
+        "uid": 235,
+        "hotkey": "5Hbb22jPTgSEF5cMcf28yfedhkM24MLoxdBFMcDZg4Hq93yw",
+        "validator_permit": false
+      }
+    ],
+    "hotkeys_removed": [
+      {
+        "uid": 79,
+        "hotkey": "5CBCEkvpw2caAUdiwUYXWs6X69qRjcyVrRnxCyZrK4PG5mK3",
+        "validator_permit": false
+      },
+      {
+        "uid": 169,
+        "hotkey": "5CJy5SMVrr9623fgEDCP5ozR9pvrXwNLWT17RAbrgSNeMrJo",
+        "validator_permit": false
+      },
+      {
+        "uid": 121,
+        "hotkey": "5CLieonW9Vu5e3cCsAULwMqmFZhgodRbYNBg3gN9oLxeT9Qg",
+        "validator_permit": false
+      },
+      {
+        "uid": 102,
+        "hotkey": "5CPzQEjfGhf2swhnUWVjVqa8fkcd4Dnx3wiRtfuPz6uNdSCf",
+        "validator_permit": false
+      },
+      {
+        "uid": 72,
+        "hotkey": "5CQ8fduyrByjBUj8MhjEZGwmkk9QayJvBJy4VRNqynStGW43",
+        "validator_permit": false
+      },
+      {
+        "uid": 210,
+        "hotkey": "5CQCpuUTEuNNiUkwbzCoYuMtD4R6mMmD98Ke7BA2ieYNH98F",
+        "validator_permit": false
+      },
+      {
+        "uid": 227,
+        "hotkey": "5CrLdUTVbfnpmKHPzorreKDNZFKNy3BozexWsa6eBHqb2aqy",
+        "validator_permit": false
+      },
+      {
+        "uid": 42,
+        "hotkey": "5CsxQr1ejjEwHt4iTzBweWE1pBkLCHJANx2bYncMMAxkSTyt",
+        "validator_permit": false
+      },
+      {
+        "uid": 182,
+        "hotkey": "5Cz7o57vSCKXGNULbmfbPSP4uLCUsZka4tLrz9A6jbBVjuSM",
+        "validator_permit": false
+      },
+      {
+        "uid": 234,
+        "hotkey": "5D325aR9shqcEwjEeorJT9c7qByqmdjdfE8z5KQwnqWo3M5S",
+        "validator_permit": false
+      },
+      {
+        "uid": 105,
+        "hotkey": "5D4cYfDa7JA3b4wQefmSgisPwwEJVud9z2N6vAS1H4jNrDpb",
+        "validator_permit": false
+      },
+      {
+        "uid": 146,
+        "hotkey": "5D52Np2CraZYbDo4bLvwaUx1pjEP2JmvToxR21vMyi8tSUQ1",
+        "validator_permit": false
+      },
+      {
+        "uid": 61,
+        "hotkey": "5D5FE9vyLqcvs3u8Pq2Tvs3uzzgzR6ZZ9Fgu58sN3W29uGSz",
+        "validator_permit": false
+      },
+      {
+        "uid": 115,
+        "hotkey": "5DAJXHpVREuxzY2jdMQbvyz6LfxXTVAXFRhwg5cW4HX9dYSU",
+        "validator_permit": false
+      },
+      {
+        "uid": 88,
+        "hotkey": "5DL8jmrYG94EWkey5G9q1G1HaBi8NoeSuZTKxxmA4ncZqZPC",
+        "validator_permit": false
+      },
+      {
+        "uid": 170,
+        "hotkey": "5DLvDJNNmzgV5TobLvByinVa2KDFCu6p2E1feba9kqfbBQRP",
+        "validator_permit": false
+      },
+      {
+        "uid": 154,
+        "hotkey": "5DRien7kkB1d9djwRC1U7ZyqFTz5YJThHWD85Mg9svXRT9QP",
+        "validator_permit": false
+      },
+      {
+        "uid": 74,
+        "hotkey": "5DZXzSzErzYCL8WFyNngnm3fmzyDrKJDAQgv3VXLDsxpmUQn",
+        "validator_permit": false
+      },
+      {
+        "uid": 172,
+        "hotkey": "5DcaoXjaUQDtDCjEDmo7w7wznygxTEN8WkRGMyKUXN58QKoc",
+        "validator_permit": false
+      },
+      {
+        "uid": 173,
+        "hotkey": "5DeXvSy2nywGS1fXb7bz6Q53EBaNvDzt34fv66RwzhbRUZEm",
+        "validator_permit": false
+      },
+      {
+        "uid": 0,
+        "hotkey": "5DeZniUr9K6P3RxSdeggQDH52wcH77KNkWJn9sZ94Bxy5MRQ",
+        "validator_permit": false
+      },
+      {
+        "uid": 235,
+        "hotkey": "5DqSvcRst78jrGWsRVWEbVHSXkwUf9gxzqWQ5mXaHbQBqa3q",
+        "validator_permit": false
+      },
+      {
+        "uid": 196,
+        "hotkey": "5DtkZrjm6eUgHcr5bgzXP5nsG1Cf79cPCw7ct7syAZrYNrtq",
+        "validator_permit": false
+      },
+      {
+        "uid": 55,
+        "hotkey": "5DvPVrSLctwKXxjVSUfQCf9nEhnkgcerjEayrrW1VRi31rgx",
+        "validator_permit": false
+      },
+      {
+        "uid": 217,
+        "hotkey": "5E5Mj4Erxeqz3M2Q3MDq62sQKSzc3QRVyYAfmKqbLjgSrvdq",
+        "validator_permit": false
+      },
+      {
+        "uid": 161,
+        "hotkey": "5Eeky4o8YhTNmZdbyYwibiVc4DCNNJvd18YHyZbToUUoTnRW",
+        "validator_permit": false
+      },
+      {
+        "uid": 73,
+        "hotkey": "5Et1WV5U7eq3h7Fj1sZrZKTbVAke9LyEZvMgc8w7meMBRTs3",
+        "validator_permit": false
+      },
+      {
+        "uid": 200,
+        "hotkey": "5F1hcn5ybaPADkKmwNgMywZY7nWRe4gjRhCYww4LEvUrDJqw",
+        "validator_permit": false
+      },
+      {
+        "uid": 213,
+        "hotkey": "5F6nDQZrJCCqjTdep2ArbZgSMAz4zqNgDgZWBvgGmFZhqiZW",
+        "validator_permit": false
+      },
+      {
+        "uid": 93,
+        "hotkey": "5F9o1UnV89hpLKqzNsqmPoz8hmkrGqMXTM55SdrPzZuiDocg",
+        "validator_permit": false
+      },
+      {
+        "uid": 241,
+        "hotkey": "5FHAxdr3rDii48djx9Du7LeTgL3ZaEcdwgzEmHFvUogNdqyD",
+        "validator_permit": false
+      },
+      {
+        "uid": 20,
+        "hotkey": "5FPNdQ1DJGSRcPRiK6gFP95MxW3r4VqbCQr35TWZgPdJ6M5p",
+        "validator_permit": false
+      },
+      {
+        "uid": 220,
+        "hotkey": "5FR9Z5hmfma29VajHMVwVXu42uZWFgbSKTdEGf2EEsSpuq4M",
+        "validator_permit": false
+      },
+      {
+        "uid": 62,
+        "hotkey": "5FX8CXtCB2TwTVfho7j2Siy8ContRVoAYztPvcMAEwao7269",
+        "validator_permit": false
+      },
+      {
+        "uid": 127,
+        "hotkey": "5FeddUccVY11jqrGyvaHqzjPMSuRXn1cT3Re7DFZr58n225M",
+        "validator_permit": false
+      },
+      {
+        "uid": 59,
+        "hotkey": "5FuobhkxnVwH6FvyZ4dxT9VuQoacneckiocPMefr1D7fS91b",
+        "validator_permit": false
+      },
+      {
+        "uid": 164,
+        "hotkey": "5FyHaqP3UVSJ6RdQxyaRZPf5b1WbW24Cx8jU17bFp6MSxwAf",
+        "validator_permit": false
+      },
+      {
+        "uid": 221,
+        "hotkey": "5G14Xu5tydS98GCvnvuQpJ5b1AXGHPN1fVb3WuQvL6doU2yH",
+        "validator_permit": false
+      },
+      {
+        "uid": 101,
+        "hotkey": "5G4d11gu527eiEkKE6Btj9tGNfqGHdatsFtPkMgjq7vj6D4Y",
+        "validator_permit": false
+      },
+      {
+        "uid": 43,
+        "hotkey": "5G94JuWEwLryrCEm4XZ9H6DLVvvjp2xyzwEQf4EofWLVjHLk",
+        "validator_permit": false
+      },
+      {
+        "uid": 65,
+        "hotkey": "5GKyCanaCMk3KgUg1XKaURi4KeP9NWSxr3FT5CFKBQukNiD3",
+        "validator_permit": false
+      },
+      {
+        "uid": 129,
+        "hotkey": "5GL6fEYyzaaSQddoyogLiR8xr3J3a6L6JbKd4GyEFbhfbtDo",
+        "validator_permit": false
+      },
+      {
+        "uid": 17,
+        "hotkey": "5GR3Qy3RwvhRWhhgue72RmA57TTiXuwpShwdGytNJDRWWmWM",
+        "validator_permit": false
+      },
+      {
+        "uid": 87,
+        "hotkey": "5GWeWjyAY8hZUKtKZ7U7gqAYw1fDCD4W1bdikHAQexFS7KSL",
+        "validator_permit": false
+      },
+      {
+        "uid": 153,
+        "hotkey": "5GZZohYJAnytMBMPRhipJp6r6wfoBHsMvh4xEDyBs6F8k9GE",
+        "validator_permit": false
+      },
+      {
+        "uid": 151,
+        "hotkey": "5GsV4WbXkrkcyfPeWGmLs7xnFoC24WpTLiz6ym17LZnEWJRS",
+        "validator_permit": false
+      },
+      {
+        "uid": 159,
+        "hotkey": "5GzyfYFy4rG63vB33qSk3LZMxepQQHehynQpGELSh3tj89su",
+        "validator_permit": false
+      },
+      {
+        "uid": 77,
+        "hotkey": "5H1VMCMa8PJBBX85brBnaNRchFKn6EjGC21P1kCosbvmMhXt",
+        "validator_permit": false
+      },
+      {
+        "uid": 104,
+        "hotkey": "5H3r3iLgQfWWz5wzxicRvKhSXAZxmcueHdsPRVA6hdpAUeLw",
+        "validator_permit": false
+      },
+      {
+        "uid": 120,
+        "hotkey": "5H93TNhQ1PPTrg3hcyM9RMgNqZTZjECHjMWuoYJB6UyE8T5q",
+        "validator_permit": false
+      },
+      {
+        "uid": 33,
+        "hotkey": "5HBB8QKF38bicpHAz9UPn2tdetnndj6ZvuNpZHX3QNC6j6Gf",
+        "validator_permit": false
+      },
+      {
+        "uid": 82,
+        "hotkey": "5HBbkbQfA7nYX3e2EJUmhxT4CAvXGF9VBJVsPQ1egVbwZ7Tm",
+        "validator_permit": false
+      },
+      {
+        "uid": 15,
+        "hotkey": "5HBvU3QTqg6jscXfMHuGypwfYAmEmsXjK3PACT2AYGBPb65A",
+        "validator_permit": false
+      },
+      {
+        "uid": 38,
+        "hotkey": "5HQLQHQxKRSWCbBqTz7UkjCuAM37vTfquguQEWRpwgDWwZ9h",
+        "validator_permit": false
+      },
+      {
+        "uid": 97,
+        "hotkey": "5HTpwX9GQjrtW3nZE6zztY6shJgAPhJLvMxfh12n5YRDGi9G",
+        "validator_permit": false
+      }
+    ],
+    "uid_replacements": [
+      {
+        "uid": 0,
+        "before_hotkey": "5DeZniUr9K6P3RxSdeggQDH52wcH77KNkWJn9sZ94Bxy5MRQ",
+        "after_hotkey": "5CXzzHm1PJaiqLLEucFiwCJwJ4Dp5z7pVQvHNPRwyYGxmBk1"
+      },
+      {
+        "uid": 15,
+        "before_hotkey": "5HBvU3QTqg6jscXfMHuGypwfYAmEmsXjK3PACT2AYGBPb65A",
+        "after_hotkey": "5G1wUywyL6vrdL6enyFYNdpfmanyn4jmFtvh28BRaq6YnS4r"
+      },
+      {
+        "uid": 17,
+        "before_hotkey": "5GR3Qy3RwvhRWhhgue72RmA57TTiXuwpShwdGytNJDRWWmWM",
+        "after_hotkey": "5GeRX9JRw63gpDmm5pyxUChQFQiqPWf3b1M5kteirYGQoEtQ"
+      },
+      {
+        "uid": 20,
+        "before_hotkey": "5FPNdQ1DJGSRcPRiK6gFP95MxW3r4VqbCQr35TWZgPdJ6M5p",
+        "after_hotkey": "5CrGzSx4w9gtGB2Au7Da8UkoEgH4rbHJPrMtJtq8W3knqNGW"
+      },
+      {
+        "uid": 33,
+        "before_hotkey": "5HBB8QKF38bicpHAz9UPn2tdetnndj6ZvuNpZHX3QNC6j6Gf",
+        "after_hotkey": "5FcGMHb9xgNGnoya8bd2Zxm99y2zu83w4sk2YKzyUwrohjwd"
+      },
+      {
+        "uid": 38,
+        "before_hotkey": "5HQLQHQxKRSWCbBqTz7UkjCuAM37vTfquguQEWRpwgDWwZ9h",
+        "after_hotkey": "5EPjp9t8rWRA3A3o4z1fcSCM5wcEnYfSxZ28kN8GGSrwq7pp"
+      },
+      {
+        "uid": 42,
+        "before_hotkey": "5CsxQr1ejjEwHt4iTzBweWE1pBkLCHJANx2bYncMMAxkSTyt",
+        "after_hotkey": "5DcRDjfXPQ3s1Yi7hy36cyMVRFYLzqyUNGHvfjMjfwRZqtw4"
+      },
+      {
+        "uid": 43,
+        "before_hotkey": "5G94JuWEwLryrCEm4XZ9H6DLVvvjp2xyzwEQf4EofWLVjHLk",
+        "after_hotkey": "5CS66yhPcdkT4uNZ5zRtGK4PtHTjfjggdQ9RVvHMKn767B4e"
+      },
+      {
+        "uid": 55,
+        "before_hotkey": "5DvPVrSLctwKXxjVSUfQCf9nEhnkgcerjEayrrW1VRi31rgx",
+        "after_hotkey": "5CDGTG3KDfsbaWTcagrer6HmxP6nNJVybSvUoTNF2dh45rFk"
+      },
+      {
+        "uid": 58,
+        "before_hotkey": "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4",
+        "after_hotkey": "5HYz2rgi9JaZjfkd6qcYCQLe2UNccnQ6ivzRK4YjAtC8967f"
+      },
+      {
+        "uid": 59,
+        "before_hotkey": "5FuobhkxnVwH6FvyZ4dxT9VuQoacneckiocPMefr1D7fS91b",
+        "after_hotkey": "5HVxEHx1z22bo25FGoar2HKBzwxd7xm5ey7gSSn2toxi1tGW"
+      },
+      {
+        "uid": 61,
+        "before_hotkey": "5D5FE9vyLqcvs3u8Pq2Tvs3uzzgzR6ZZ9Fgu58sN3W29uGSz",
+        "after_hotkey": "5EecjddV2ePhmz5xMioLt2kw6Ufrzjjk3QdTrGc94oPDMLaN"
+      },
+      {
+        "uid": 62,
+        "before_hotkey": "5FX8CXtCB2TwTVfho7j2Siy8ContRVoAYztPvcMAEwao7269",
+        "after_hotkey": "5CUNvAanVCc4eLPv17m4tyth3fhRikhb5bvSagEeW1YuWD5g"
+      },
+      {
+        "uid": 65,
+        "before_hotkey": "5GKyCanaCMk3KgUg1XKaURi4KeP9NWSxr3FT5CFKBQukNiD3",
+        "after_hotkey": "5DRgDwMD6mQC9ThdX1kDafRPWoQARXy639HS85creXQCYB2W"
+      },
+      {
+        "uid": 72,
+        "before_hotkey": "5CQ8fduyrByjBUj8MhjEZGwmkk9QayJvBJy4VRNqynStGW43",
+        "after_hotkey": "5EtD5NCfDieSFGFazoAWyEiY2r3ZdUjG162VTtggGHtxbXCV"
+      },
+      {
+        "uid": 73,
+        "before_hotkey": "5Et1WV5U7eq3h7Fj1sZrZKTbVAke9LyEZvMgc8w7meMBRTs3",
+        "after_hotkey": "5Gq8uwzEs5sYW65GC1edz2WCsF71PEqMo4VkEqG14vNiu75o"
+      },
+      {
+        "uid": 74,
+        "before_hotkey": "5DZXzSzErzYCL8WFyNngnm3fmzyDrKJDAQgv3VXLDsxpmUQn",
+        "after_hotkey": "5E2EEY1iomQUutaQsF9iVYA91HUFTB5AisAYQj3J1vWdeimK"
+      },
+      {
+        "uid": 77,
+        "before_hotkey": "5H1VMCMa8PJBBX85brBnaNRchFKn6EjGC21P1kCosbvmMhXt",
+        "after_hotkey": "5E6kmEU1a6zg4jzzBn5LoTYA3p1Meb5Bg9QiWVqXReGwKHtm"
+      },
+      {
+        "uid": 79,
+        "before_hotkey": "5CBCEkvpw2caAUdiwUYXWs6X69qRjcyVrRnxCyZrK4PG5mK3",
+        "after_hotkey": "5DcMzPAmC7ZHzJxp5DqPbWs9NSisazA7dcKNEjsEF2GHhkrX"
+      },
+      {
+        "uid": 80,
+        "before_hotkey": "5EyCNbHwt8x85Kbd6eeU9HBjfZvQU6HvgWXR68c9hYKRWtMf",
+        "after_hotkey": "5DfN5jCrdbuKpTfcHQjdo6F1mP3F8eymydYHVaWzYWPecR3L"
+      },
+      {
+        "uid": 82,
+        "before_hotkey": "5HBbkbQfA7nYX3e2EJUmhxT4CAvXGF9VBJVsPQ1egVbwZ7Tm",
+        "after_hotkey": "5GHUKi26Cx9TB3vkZA13YjUGu2oNoMF6hmE3rYRRwFBUja6K"
+      },
+      {
+        "uid": 87,
+        "before_hotkey": "5GWeWjyAY8hZUKtKZ7U7gqAYw1fDCD4W1bdikHAQexFS7KSL",
+        "after_hotkey": "5HErWFRppEMWJAdCPmdSvj75xXBvksEoT38B31rrkHPYtxHi"
+      },
+      {
+        "uid": 88,
+        "before_hotkey": "5DL8jmrYG94EWkey5G9q1G1HaBi8NoeSuZTKxxmA4ncZqZPC",
+        "after_hotkey": "5HHMsnTrZvB75h8YVDJQ2mj2JNSS7Cdo2Ros1RUr2tF78imk"
+      },
+      {
+        "uid": 89,
+        "before_hotkey": "5GxRavY88rkS3K8dr1iRkZb2DJtQZr5eiY3yHZgxDeDJ2vxX",
+        "after_hotkey": "5HTY8NuTYVatF9geqKugguthZfsLouVSfp6WRWaqJAxrsTUy"
+      },
+      {
+        "uid": 93,
+        "before_hotkey": "5F9o1UnV89hpLKqzNsqmPoz8hmkrGqMXTM55SdrPzZuiDocg",
+        "after_hotkey": "5CFp46zNtdmkVBaWDrzVuUsBcq5Y4uprtjEZpynpzL2WbRgF"
+      },
+      {
+        "uid": 97,
+        "before_hotkey": "5HTpwX9GQjrtW3nZE6zztY6shJgAPhJLvMxfh12n5YRDGi9G",
+        "after_hotkey": "5G6BQG2TxUZdZYn9LZheH6NnfCE7UpnsRP8NR9vmnakF3A1K"
+      },
+      {
+        "uid": 101,
+        "before_hotkey": "5G4d11gu527eiEkKE6Btj9tGNfqGHdatsFtPkMgjq7vj6D4Y",
+        "after_hotkey": "5GnNdb9uKCkVDuAqZ6WkJbWPcouvwizTXKCPwhr826Uyj9My"
+      },
+      {
+        "uid": 102,
+        "before_hotkey": "5CPzQEjfGhf2swhnUWVjVqa8fkcd4Dnx3wiRtfuPz6uNdSCf",
+        "after_hotkey": "5DAdEGyaX6NUMTwQ56vNsUshN5m7TN5VEMvUx2nFCr6VcR2t"
+      },
+      {
+        "uid": 104,
+        "before_hotkey": "5H3r3iLgQfWWz5wzxicRvKhSXAZxmcueHdsPRVA6hdpAUeLw",
+        "after_hotkey": "5HbRfsbTigF8pv8h9nMsLHtJed2f83XiudNjAbGzMUswk1VQ"
+      },
+      {
+        "uid": 105,
+        "before_hotkey": "5D4cYfDa7JA3b4wQefmSgisPwwEJVud9z2N6vAS1H4jNrDpb",
+        "after_hotkey": "5C84ydPwz1NB8BRLjDUh6HuyKgdASJQwps8EHBhoC7ykpVHM"
+      },
+      {
+        "uid": 115,
+        "before_hotkey": "5DAJXHpVREuxzY2jdMQbvyz6LfxXTVAXFRhwg5cW4HX9dYSU",
+        "after_hotkey": "5EFKVLSaajLHeBw1kbwm9T8MrEoUtNbH6dZcnKvAoQQgz2cd"
+      },
+      {
+        "uid": 120,
+        "before_hotkey": "5H93TNhQ1PPTrg3hcyM9RMgNqZTZjECHjMWuoYJB6UyE8T5q",
+        "after_hotkey": "5FgiV7Jchmha3oUTdYna9DQQXew1WwTRNR9ah72RFP7S47yC"
+      },
+      {
+        "uid": 121,
+        "before_hotkey": "5CLieonW9Vu5e3cCsAULwMqmFZhgodRbYNBg3gN9oLxeT9Qg",
+        "after_hotkey": "5DtMRSFUgywkEPiiXsfZVUkijPhrhCf5Hu5GA6QRuAbwi3es"
+      },
+      {
+        "uid": 127,
+        "before_hotkey": "5FeddUccVY11jqrGyvaHqzjPMSuRXn1cT3Re7DFZr58n225M",
+        "after_hotkey": "5GxRavY88rkS3K8dr1iRkZb2DJtQZr5eiY3yHZgxDeDJ2vxX"
+      },
+      {
+        "uid": 129,
+        "before_hotkey": "5GL6fEYyzaaSQddoyogLiR8xr3J3a6L6JbKd4GyEFbhfbtDo",
+        "after_hotkey": "5E53J1CC6JYt1d2n3SnrdQ52GMfxB7dqoWT2bmLh2oZhZu3R"
+      },
+      {
+        "uid": 146,
+        "before_hotkey": "5D52Np2CraZYbDo4bLvwaUx1pjEP2JmvToxR21vMyi8tSUQ1",
+        "after_hotkey": "5HRJaxi8Ha6WeYnJTV9Xysz5gyzshAhLQC1DgZDHCH3s6vkY"
+      },
+      {
+        "uid": 151,
+        "before_hotkey": "5GsV4WbXkrkcyfPeWGmLs7xnFoC24WpTLiz6ym17LZnEWJRS",
+        "after_hotkey": "5Da4yLAAjSnGqztNA9kC179V7AsNGAVWnQdhJVArmBJxDJwK"
+      },
+      {
+        "uid": 153,
+        "before_hotkey": "5GZZohYJAnytMBMPRhipJp6r6wfoBHsMvh4xEDyBs6F8k9GE",
+        "after_hotkey": "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4"
+      },
+      {
+        "uid": 154,
+        "before_hotkey": "5DRien7kkB1d9djwRC1U7ZyqFTz5YJThHWD85Mg9svXRT9QP",
+        "after_hotkey": "5CAh4WoWRvaVfvYKrCmB698BvaaE5Vi234mdDoWXQ5o2bE9z"
+      },
+      {
+        "uid": 159,
+        "before_hotkey": "5GzyfYFy4rG63vB33qSk3LZMxepQQHehynQpGELSh3tj89su",
+        "after_hotkey": "5Gpc69DYfunoa9ideBV2D3PFPpvMt9Ldp5fwxq9Bw35tFEzJ"
+      },
+      {
+        "uid": 161,
+        "before_hotkey": "5Eeky4o8YhTNmZdbyYwibiVc4DCNNJvd18YHyZbToUUoTnRW",
+        "after_hotkey": "5EvbWNfkCwo2VSBbyuwnP3ts2fv7stsVnjYD5B7h6u9W3xR7"
+      },
+      {
+        "uid": 164,
+        "before_hotkey": "5FyHaqP3UVSJ6RdQxyaRZPf5b1WbW24Cx8jU17bFp6MSxwAf",
+        "after_hotkey": "5EyCNbHwt8x85Kbd6eeU9HBjfZvQU6HvgWXR68c9hYKRWtMf"
+      },
+      {
+        "uid": 169,
+        "before_hotkey": "5CJy5SMVrr9623fgEDCP5ozR9pvrXwNLWT17RAbrgSNeMrJo",
+        "after_hotkey": "5Fgti9YeKEbX7BzrzRrcp7FXk1pNzrTwoTxU2DrQP7B1czFx"
+      },
+      {
+        "uid": 170,
+        "before_hotkey": "5DLvDJNNmzgV5TobLvByinVa2KDFCu6p2E1feba9kqfbBQRP",
+        "after_hotkey": "5Dz6FfFtdLWrTWX5qEoHioHTZTdVDc25JnrGW6iMnS6spT1u"
+      },
+      {
+        "uid": 172,
+        "before_hotkey": "5DcaoXjaUQDtDCjEDmo7w7wznygxTEN8WkRGMyKUXN58QKoc",
+        "after_hotkey": "5GgP43LGUGZejKtqGRvYXfejt1xrGdwcHrgdDveKAYwLs9Cm"
+      },
+      {
+        "uid": 173,
+        "before_hotkey": "5DeXvSy2nywGS1fXb7bz6Q53EBaNvDzt34fv66RwzhbRUZEm",
+        "after_hotkey": "5D7QS5HzsBgzgjNZfj1cZ7kokr3cucwoxPTX6MSk7tA6VwCq"
+      },
+      {
+        "uid": 182,
+        "before_hotkey": "5Cz7o57vSCKXGNULbmfbPSP4uLCUsZka4tLrz9A6jbBVjuSM",
+        "after_hotkey": "5DDHArUHXLHze9aDWmxMawcdzA4niGCEYLwXSAGPnP9a556c"
+      },
+      {
+        "uid": 196,
+        "before_hotkey": "5DtkZrjm6eUgHcr5bgzXP5nsG1Cf79cPCw7ct7syAZrYNrtq",
+        "after_hotkey": "5FpMsA42rvsf2URoTWwyCUKeS29MqXkEBbcQpcWz3XVUhrLN"
+      },
+      {
+        "uid": 200,
+        "before_hotkey": "5F1hcn5ybaPADkKmwNgMywZY7nWRe4gjRhCYww4LEvUrDJqw",
+        "after_hotkey": "5HZAkr3T8Fjz7WK1Q5LqqbZ7JJTF7pXHH2z3GcwE8Mi9szCz"
+      },
+      {
+        "uid": 210,
+        "before_hotkey": "5CQCpuUTEuNNiUkwbzCoYuMtD4R6mMmD98Ke7BA2ieYNH98F",
+        "after_hotkey": "5FWMUiJyMu98ipkZAzyG83jFTAqQyhsQ3qPXR4dnH9H2ettP"
+      },
+      {
+        "uid": 213,
+        "before_hotkey": "5F6nDQZrJCCqjTdep2ArbZgSMAz4zqNgDgZWBvgGmFZhqiZW",
+        "after_hotkey": "5FhZdhmHgK16pDEwHgoBVNFp5Ws9UPb77ktGMdsAM73LYxDS"
+      },
+      {
+        "uid": 217,
+        "before_hotkey": "5E5Mj4Erxeqz3M2Q3MDq62sQKSzc3QRVyYAfmKqbLjgSrvdq",
+        "after_hotkey": "5H6eASg3JShwjRjoSrs3vWTwh8KpYykPVwJo19fCQqMvizg5"
+      },
+      {
+        "uid": 220,
+        "before_hotkey": "5FR9Z5hmfma29VajHMVwVXu42uZWFgbSKTdEGf2EEsSpuq4M",
+        "after_hotkey": "5CPLx9hYxqLKrvUpQuXHkX1e9RjE7ma6twQwYKScLxG2xLFK"
+      },
+      {
+        "uid": 221,
+        "before_hotkey": "5G14Xu5tydS98GCvnvuQpJ5b1AXGHPN1fVb3WuQvL6doU2yH",
+        "after_hotkey": "5DSd1WtciQsHw39UXCtxjagJyJMntTfVue5U6k8mTwzN89Mt"
+      },
+      {
+        "uid": 227,
+        "before_hotkey": "5CrLdUTVbfnpmKHPzorreKDNZFKNy3BozexWsa6eBHqb2aqy",
+        "after_hotkey": "5FjRTgVXhRkyUvJhKexbpfiQTrGUwpTaAELq7aEz2WRDMC8w"
+      },
+      {
+        "uid": 234,
+        "before_hotkey": "5D325aR9shqcEwjEeorJT9c7qByqmdjdfE8z5KQwnqWo3M5S",
+        "after_hotkey": "5DD1Xyirx3bzAHTiWHw5uKepyfRZcy2ASaRGN7JwJgDDtM2e"
+      },
+      {
+        "uid": 235,
+        "before_hotkey": "5DqSvcRst78jrGWsRVWEbVHSXkwUf9gxzqWQ5mXaHbQBqa3q",
+        "after_hotkey": "5Hbb22jPTgSEF5cMcf28yfedhkM24MLoxdBFMcDZg4Hq93yw"
+      },
+      {
+        "uid": 241,
+        "before_hotkey": "5FHAxdr3rDii48djx9Du7LeTgL3ZaEcdwgzEmHFvUogNdqyD",
+        "after_hotkey": "5H9ExSGeCVAmARUAqN8Jb99S3WiQ1QURMn5AkZz1JruqssDC"
+      }
+    ],
+    "hotkey_uid_moves": [
+      {
+        "hotkey": "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4",
+        "before_uid": 58,
+        "after_uid": 153
+      },
+      {
+        "hotkey": "5EyCNbHwt8x85Kbd6eeU9HBjfZvQU6HvgWXR68c9hYKRWtMf",
+        "before_uid": 80,
+        "after_uid": 164
+      },
+      {
+        "hotkey": "5GxRavY88rkS3K8dr1iRkZb2DJtQZr5eiY3yHZgxDeDJ2vxX",
+        "before_uid": 89,
+        "after_uid": 127
+      }
+    ],
+    "validator_permit_changes": [],
+    "unknown_validator_permits": []
+  }
+}

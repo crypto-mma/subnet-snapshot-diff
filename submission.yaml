@@ -1,0 +1,68 @@
+# Bittensor Global Hackathon 2026 submission metadata.
+# Plain YAML subset (mappings, scalar lists, scalars) so scripts/submit-check.py can read it without dependencies.
+# Before the strict check, replace both demo_video values with the YouTube URL and its visibility (public or unlisted).
+schema: 1
+event: Bittensor Global Hackathon 2026
+track: Track 2 Tools & Infrastructure
+checkpoint: 2
+project: Subnet Snapshot Diff
+publisher: crypto-mma
+license: MIT
+summary: "A free, read-only tool that compares two finalized Finney blocks for one subnet and exports hotkey, UID, and validator permit changes with both block hashes."
+repository:
+  url: https://github.com/crypto-mma/subnet-snapshot-diff
+  branch: main
+live_demo:
+  url: https://crypto-mma.github.io/subnet-snapshot-diff/
+  backend_required: false
+demo_video:
+  url: pending_youtube_upload
+  status: pending_youtube_upload
+thumbnail: docs/thumbnail-1280x720.png
+artifacts:
+  - index.html
+  - snapshot_diff.py
+  - serve.py
+  - test_snapshot_diff.py
+  - finney-subnet-1.snapshots.json
+  - finney-subnet-1.diff.json
+  - README.md
+  - LICENSE
+  - Makefile
+  - requirements.txt
+  - docs/thumbnail-1280x720.png
+  - scripts/build-page.py
+  - scripts/lint-hygiene.py
+  - scripts/submit-check.py
+  - scripts/browser-check.py
+  - .github/workflows/ci.yml
+  - .github/workflows/pages.yml
+measurements:
+  network: finney
+  netuid: 1
+  endpoint: wss://archive.chain.opentensor.ai:443
+  captured_at_utc: "2026-12-03T17:58:16+00:00"
+  before_block: 9592562
+  before_hash: "0x9f208429266feb2480d55105f100cd7f9c1977fd488b3ef852dfad868051aa22"
+  after_block: 9642956
+  after_hash: "0x6d646ea38e435aa5027cfcafbf205f701813a6431c87f4b39977ead02f2dfe8a"
+  rows_per_block: 256
+  member_count_source: SubtensorModule.SubnetworkN
+  storage_cross_checked: true
+  hotkeys_joined: 55
+  hotkeys_left: 55
+  uids_changed_hands: 58
+  hotkeys_moved_uid: 3
+  moved_uids:
+    - 58 -> 153
+    - 80 -> 164
+    - 89 -> 127
+  validator_permit_changes: 0
+  permits_true_each_block: 10
+  permits_false_each_block: 246
+  unknown_permits: 0
+criteria_alignment:
+  technical_execution: "Every figure is recomputed from recorded schema 2 snapshots by the test suite; reads require finalized canonical hashes and a row count equal to SubtensorModule.SubnetworkN at the same hash, with optional storage cross-checks of every hotkey and permit."
+  practical_utility: "Subnet owners and validators can see which UIDs changed hands between two blocks, which hotkeys moved slot, and whether any validator permit changed, then export the evidence with both block hashes."
+  developer_experience: "The GitHub Pages site needs no wallet, login, or backend. The CLI and loopback server need only Python, and any CLI diff JSON can be opened in the browser."
+  originality: "A 16x16 UID board splits each changed cell into before and after states, so slot replacements and hotkey moves read at a glance instead of from a flat list."

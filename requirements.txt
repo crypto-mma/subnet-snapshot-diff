@@ -1,0 +1,2 @@
+bittensor==11.3.8
+bittensor-core==0.1.15
