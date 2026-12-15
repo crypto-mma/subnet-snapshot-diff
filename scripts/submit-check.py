@@ -173,12 +173,28 @@ def main():
 
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     check.expect(embedded(page, "evidence") == diff, "index.html embeds the recorded diff unchanged")
-    check.expect(f'<h1 id="headline">{headline(diff)}</h1>' in page, "index.html static headline matches the diff")
-    check.expect(f'<p class="sub" id="subline">{subline(diff)}</p>' in page, "index.html static subline matches the diff")
-    static_metrics = re.findall(r'<div class="metric"><span class="n">(\d+)</span>', page)
-    metric_values = [counts[key] for key in ("hotkeys_added", "hotkeys_removed", "uid_replacements",
-                                             "hotkey_uid_moves", "validator_permit_changes")]
-    check.expect([int(n) for n in static_metrics] == metric_values, f"index.html static counts are {metric_values}")
+    slots = embedded(page, "snapshot-slots") or {}
+    snap_pair = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    slots_ok = (
+        slots.get("before") == [[r["hotkey"], r["validator_permit"]] for r in snap_pair["before"]["rows"]]
+        and slots.get("after") == [[r["hotkey"], r["validator_permit"]] for r in snap_pair["after"]["rows"]]
+    )
+    check.expect(slots_ok, "index.html embeds all 256 real snapshot slots unchanged")
+    span = after["height"] - before["height"]
+    stitch_headline = f"{counts['uid_replacements']} Subnet UIDs Changed Hands Across {span:,} Blocks"
+    check.expect(f'<h1 id="headline">{stitch_headline}</h1>' in page, "index.html static headline matches the diff")
+    check.expect(f"#{before['height']:,}" in page and f"#{after['height']:,}" in page, "index.html carries both block heights")
+    check.expect(f"{before['rows']}/{after['rows']} Rows Verified" in page, "index.html carries row verification badge")
+    static_metrics = dict(re.findall(r'data-metric="([a-z_]+)">(\d+)<', page))
+    expected_metrics = {
+        "uid_replacements": str(counts["uid_replacements"]),
+        "rows": str(before["rows"]),
+        "hotkeys_added": str(counts["hotkeys_added"]),
+        "hotkeys_removed": str(counts["hotkeys_removed"]),
+        "hotkey_uid_moves": str(counts["hotkey_uid_moves"]),
+        "validator_permit_changes": str(counts["validator_permit_changes"]),
+    }
+    check.expect(static_metrics == expected_metrics, f"index.html static KPI counts match {expected_metrics}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     needles = [headline(diff), before["hash"], after["hash"], PAGES, "docs/thumbnail-1280x720.png",

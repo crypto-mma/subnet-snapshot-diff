@@ -246,6 +246,17 @@ class StaticPageTest(unittest.TestCase):
     def test_embedded_simulation_matches_server(self):
         self.assertEqual(embedded("simulated-evidence"), serve.recorded_example(simulate=True))
 
+    def test_embedded_snapshot_slots_match_fixture(self):
+        import hashlib
+        slots = embedded("snapshot-slots")
+        pair = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        self.assertEqual(len(slots["before"]), 256)
+        self.assertEqual(len(slots["after"]), 256)
+        self.assertEqual(slots["before"], [[r["hotkey"], r["validator_permit"]] for r in pair["before"]["rows"]])
+        self.assertEqual(slots["after"], [[r["hotkey"], r["validator_permit"]] for r in pair["after"]["rows"]])
+        self.assertEqual(slots["diff_sha256"], hashlib.sha256(DIFF.read_bytes()).hexdigest())
+        self.assertEqual(slots["snapshots_sha256"], hashlib.sha256(FIXTURE.read_bytes()).hexdigest())
+
     def test_page_build_is_current(self):
         build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build-page.py"), "--check"],
                                capture_output=True, text=True, timeout=30, check=False)
@@ -254,13 +265,49 @@ class StaticPageTest(unittest.TestCase):
     def test_static_markup_carries_the_verdict_before_scripts_run(self):
         page = PAGE.read_text(encoding="utf-8")
         recorded = json.loads(DIFF.read_text(encoding="utf-8"))
-        self.assertIn(f'<h1 id="headline">{headline(recorded)}</h1>', page)
-        self.assertIn(f'<p class="sub" id="subline">{subline(recorded)}</p>', page)
-        self.assertIn(">#9,592,562</button>", page)
-        self.assertIn(">#9,642,956</button>", page)
-        metrics = re.findall(r'<div class="metric"><span class="n">(\d+)</span> <span class="l">([^<]+)</span>', page)
-        self.assertEqual(metrics, [("55", "joined"), ("55", "left"), ("58", "UIDs changed hands"),
-                                   ("3", "moved UID"), ("0", "permit changes")])
+        span = recorded["after"]["height"] - recorded["before"]["height"]
+        expected_headline = f"{recorded['counts']['uid_replacements']} Subnet UIDs Changed Hands Across {span:,} Blocks"
+        self.assertIn(f'<h1 id="headline">{expected_headline}</h1>', page)
+        self.assertIn("FINNEY MAINNET · NETUID 1 · 256 ROWS PER BLOCK · SUBNETWORKN VERIFIED", page)
+        self.assertIn("#9,592,562", page)
+        self.assertIn("#9,642,956", page)
+        self.assertIn("256/256 Rows Verified", page)
+        metrics = dict(re.findall(r'data-metric="([a-z_]+)">(\d+)<', page))
+        self.assertEqual(metrics, {
+            "uid_replacements": "58",
+            "rows": "256",
+            "hotkeys_added": "55",
+            "hotkeys_removed": "55",
+            "hotkey_uid_moves": "3",
+            "validator_permit_changes": "0",
+        })
+
+    def test_stitch_explorer_views_and_zero_fake_data(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for required in (
+            "UID Diff Matrix",
+            "Churn Ledger",
+            "Snapshot Integrity",
+            "UID #58 Forensic Inspector",
+            "Verify SHA-256 Snapshot Proof",
+            "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4",
+            "5HYz2rgi9JaZjfkd6qcYCQLe2UNccnQ6ivzRK4YjAtC8967f",
+            "Simulated scenario, not chain data",
+        ):
+            self.assertIn(required, page)
+        for fake in (
+            "EPOCH WINDOW 140",
+            "5F3sa2TJAWMqDhXG6jhV4N8ko9SxwGy8TpaNS1repo5EYjQX",
+            "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+            "14,280.4 TAO",
+            "18,950.2 TAO",
+            "4,669.8 TAO",
+            "0.0042",
+            "0.0056",
+            "0x8f4e2b91c0d7a3e6f5129a8b4c7d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f70819",
+            "cdn.tailwindcss.com",
+        ):
+            self.assertNotIn(fake, page)
 
     def test_page_makes_no_external_requests(self):
         page = PAGE.read_text(encoding="utf-8")
