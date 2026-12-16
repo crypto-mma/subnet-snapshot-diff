@@ -268,7 +268,7 @@ class StaticPageTest(unittest.TestCase):
         span = recorded["after"]["height"] - recorded["before"]["height"]
         expected_headline = f"{recorded['counts']['uid_replacements']} Subnet UIDs Changed Hands Across {span:,} Blocks"
         self.assertIn(f'<h1 id="headline">{expected_headline}</h1>', page)
-        self.assertIn("FINNEY MAINNET · NETUID 1 · 256 ROWS PER BLOCK · SUBNETWORKN VERIFIED", page)
+        self.assertIn("FINNEY MAINNET · NETUID 1 · SUBNETWORKN VERIFIED", page)
         self.assertIn("#9,592,562", page)
         self.assertIn("#9,642,956", page)
         self.assertIn("256/256 Rows Verified", page)
@@ -288,17 +288,22 @@ class StaticPageTest(unittest.TestCase):
             "UID Diff Matrix",
             "Churn Ledger",
             "Snapshot Integrity",
-            "UID #58 Forensic Inspector",
-            "Verify SHA-256 Snapshot Proof",
+            "16×16 UID State Matrix",
+            '<h2 id="inspector-title">UID #58</h2>',
+            "SHA-256 SNAPSHOT PROOF VERIFIED",
             "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4",
             "5HYz2rgi9JaZjfkd6qcYCQLe2UNccnQ6ivzRK4YjAtC8967f",
             "Simulated scenario, not chain data",
+            "#0b0e14",
+            "#e07a38",
         ):
             self.assertIn(required, page)
         for fake in (
             "EPOCH WINDOW 140",
             "5F3sa2TJAWMqDhXG6jhV4N8ko9SxwGy8TpaNS1repo5EYjQX",
             "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+            "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",
+            "0x9f4a...c81e",
             "14,280.4 TAO",
             "18,950.2 TAO",
             "4,669.8 TAO",
@@ -306,6 +311,7 @@ class StaticPageTest(unittest.TestCase):
             "0.0056",
             "0x8f4e2b91c0d7a3e6f5129a8b4c7d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f70819",
             "cdn.tailwindcss.com",
+            "fonts.googleapis.com",
         ):
             self.assertNotIn(fake, page)
 
