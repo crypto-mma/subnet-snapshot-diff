@@ -549,8 +549,7 @@ a:hover {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--on-surface-variant);
   font-variant-numeric: tabular-nums;
 }
@@ -559,12 +558,19 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 18px;
+  gap: 6px 16px;
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.45;
   color: var(--on-surface-variant);
   font-variant-numeric: tabular-nums;
+}
+
+.tele-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
 }
 
 .tele-item {
@@ -603,7 +609,8 @@ a:hover {
 }
 
 .tele-sep {
-  color: var(--outline-variant);
+  color: var(--outline);
+  font-weight: 600;
   user-select: none;
 }
 
@@ -1215,16 +1222,16 @@ a:hover {
   gap: 8px;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
-  background: var(--secondary-soft);
-  border: 1px solid var(--secondary-border);
+  background: #1d2f28;
+  border: 1px solid rgba(74, 225, 118, 0.38);
   color: var(--secondary);
   text-align: left;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .proof-bar:hover {
-  background: rgba(74, 225, 118, 0.16);
-  border-color: rgba(74, 225, 118, 0.50);
+  background: #233b31;
+  border-color: rgba(167, 248, 189, 0.68);
 }
 
 .proof-bar-left {
@@ -1242,16 +1249,27 @@ a:hover {
 .proof-bar-right {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-family: var(--mono);
   font-size: 11.5px;
-  color: rgba(74, 225, 118, 0.88);
+  font-weight: 500;
+  color: #a7f8bd;
   white-space: nowrap;
   flex-shrink: 0;
+  transition: color 140ms ease;
+}
+
+.proof-bar:hover .proof-bar-right {
+  color: #d4ffe0;
 }
 
 .proof-chevron {
-  transition: transform 160ms ease;
+  color: #a7f8bd;
+  transition: transform 160ms ease, color 140ms ease;
+}
+
+.proof-bar:hover .proof-chevron {
+  color: #d4ffe0;
 }
 
 .proof-bar[aria-expanded="true"] .proof-chevron {
@@ -1771,15 +1789,29 @@ a:hover {
   }
 
   .hero-meta {
-    font-size: 10px;
+    font-size: 10.5px;
   }
 
   .telemetry-strip {
-    gap: 5px 12px;
+    row-gap: 6px;
+    column-gap: 12px;
     font-size: 11px;
   }
 
-  .tele-sep {
+  .tele-group {
+    row-gap: 5px;
+    column-gap: 12px;
+  }
+
+  #tele-group-primary {
+    column-gap: 8px;
+  }
+
+  .tele-item {
+    gap: 5px;
+  }
+
+  .tele-sep-mid {
     display: none;
   }
 
@@ -1855,6 +1887,29 @@ a:hover {
 
   .sim-facts dt {
     margin-top: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .inspector-actions .btn {
+    min-height: 48px;
+    padding: 12px 16px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-pills .filter-btn {
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 11px;
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -1996,28 +2051,32 @@ a:hover {
   <section class="hero" aria-label="Diff summary">
     <div class="hero-top">
       <h1 id="headline">58 Subnet UIDs Changed Hands Across 50,394 Blocks</h1>
-      <span class="hero-meta" id="hero-meta">FINNEY MAINNET · NETUID 1 · SUBNETWORKN VERIFIED</span>
+      <span class="hero-meta" id="hero-meta">Finney Mainnet · NetUID 1 · SubnetworkN=256 Verified</span>
     </div>
     <div class="telemetry-strip" id="telemetry-strip">
-      <div class="tele-item">
-        <span class="tele-dot" aria-hidden="true"></span>
-        <span class="tele-strong"><span data-metric="uid_replacements">58</span> / <span data-metric="rows">256</span> <span id="kpi-changed-pct">(22.7%)</span></span>
-        <span>Churn</span>
+      <div class="tele-group" id="tele-group-primary">
+        <div class="tele-item">
+          <span class="tele-dot" aria-hidden="true"></span>
+          <span class="tele-strong"><span data-metric="uid_replacements">58</span> / <span data-metric="rows">256</span> <span id="kpi-changed-pct">(22.7%)</span></span>
+          <span>Churn</span>
+        </div>
+        <span class="tele-sep" aria-hidden="true">·</span>
+        <div class="tele-item">
+          <span class="tele-joined">+<span data-metric="hotkeys_added">55</span> Joined</span>
+          <span>/</span>
+          <span class="tele-left">-<span data-metric="hotkeys_removed">55</span> Left</span>
+        </div>
       </div>
-      <span class="tele-sep" aria-hidden="true">·</span>
-      <div class="tele-item">
-        <span class="tele-joined">+<span data-metric="hotkeys_added">55</span> Joined</span>
-        <span>/</span>
-        <span class="tele-left">-<span data-metric="hotkeys_removed">55</span> Left</span>
-      </div>
-      <span class="tele-sep" aria-hidden="true">·</span>
-      <div class="tele-item">
-        <span class="tele-moved"><span data-metric="hotkey_uid_moves">3</span> Hotkey Re-Indexed</span>
-      </div>
-      <span class="tele-sep" aria-hidden="true">·</span>
-      <div class="tele-item" id="tele-permits" title="10 true / 246 false permits at each block">
-        <span class="tele-strong" data-metric="validator_permit_changes">0</span>
-        <span id="kpi-permits-sub">Validator Permit Drift</span>
+      <span class="tele-sep tele-sep-mid" aria-hidden="true">·</span>
+      <div class="tele-group" id="tele-group-secondary">
+        <div class="tele-item" id="tele-reindexed">
+          <span class="tele-moved"><span data-metric="hotkey_uid_moves">3</span> Hotkey Re-Indexed</span>
+        </div>
+        <span class="tele-sep" id="tele-sep-line2" aria-hidden="true">·</span>
+        <div class="tele-item" id="tele-permits" title="10 true / 246 false permits at each block">
+          <span class="tele-strong" data-metric="validator_permit_changes">0</span>
+          <span id="kpi-permits-sub">Validator Permit Drift</span>
+        </div>
       </div>
     </div>
   </section>
@@ -2647,8 +2706,12 @@ python3 serve.py</pre>
     $("#pop-after-hash").textContent = d.after.hash;
 
     $("#headline").textContent = `${fmt(d.counts.uid_replacements)} Subnet UIDs Changed Hands Across ${fmt(span)} Blocks`;
-    const checkTag = d.before.storage_cross_checked && d.after.storage_cross_checked ? "SUBNETWORKN VERIFIED" : "STORAGE PARTIAL";
-    $("#hero-meta").textContent = `${d.network.toUpperCase()} MAINNET · NETUID ${d.netuid} · ${checkTag}`;
+    const netLabel = d.network ? d.network.charAt(0).toUpperCase() + d.network.slice(1) : "Finney";
+    const subN = d.before.membership_evidence?.member_count ?? d.before.rows;
+    const checkTag = d.before.storage_cross_checked && d.after.storage_cross_checked
+      ? `SubnetworkN=${subN} Verified`
+      : "Storage Partial";
+    $("#hero-meta").textContent = `${netLabel} Mainnet · NetUID ${d.netuid} · ${checkTag}`;
 
     $('[data-metric="uid_replacements"]').textContent = String(d.counts.uid_replacements);
     $('[data-metric="rows"]').textContent = String(m.size);
@@ -2727,16 +2790,20 @@ python3 serve.py</pre>
     svg.setAttribute("width", String(box.width.toFixed(1)));
     svg.setAttribute("height", String(box.height.toFixed(1)));
 
+    const compact = box.width < 460;
+    const copperMarker = compact ? "4.0" : "4.8";
+    const amberMarker = compact ? "3.4" : "4.2";
+
     const defs = document.createElementNS(ns, "defs");
     defs.innerHTML = [
       '<filter id="copper-glow" x="-25%" y="-25%" width="150%" height="150%">',
       '<feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>',
       '<feComposite in="SourceGraphic" in2="blur" operator="over"></feComposite>',
       '</filter>',
-      '<marker id="arrow-copper" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">',
+      `<marker id="arrow-copper" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="${copperMarker}" markerHeight="${copperMarker}" orient="auto-start-reverse">`,
       '<path d="M 0 1 L 10 5 L 0 9 z" fill="#e07a38"></path>',
       '</marker>',
-      '<marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">',
+      `<marker id="arrow-amber" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="${amberMarker}" markerHeight="${amberMarker}" orient="auto-start-reverse">`,
       '<path d="M 0 1 L 10 5 L 0 9 z" fill="#f2be62"></path>',
       '</marker>',
     ].join("");
@@ -2751,6 +2818,13 @@ python3 serve.py</pre>
     const primaryPaths = [];
     const pad = 10;
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const rectEdgeDist = (rect, ux, uy) => {
+      const hw = rect.width / 2;
+      const hh = rect.height / 2;
+      const tx = Math.abs(ux) > 1e-6 ? hw / Math.abs(ux) : Infinity;
+      const ty = Math.abs(uy) > 1e-6 ? hh / Math.abs(uy) : Infinity;
+      return Math.min(tx, ty);
+    };
 
     moves.forEach((mv, idx) => {
       const aEl = document.querySelector(`#uid-matrix-grid .uid-cell[data-uid="${mv.before_uid}"]`);
@@ -2779,15 +2853,22 @@ python3 serve.py</pre>
       const c2x = clamp(cx1 + dx * 0.72 + nx * bow, pad, box.width - pad);
       const c2y = clamp(cy1 + dy * 0.72 + ny * bow, pad, box.height - pad);
 
-      // Trim start/end slightly toward tile perimeter so numbers remain legible
+      // Stop each arc cleanly outside the source/destination tile outer boundary
+      // along the Bezier tangent so arrowheads never overlap tile borders or digits.
       const startAngle = Math.atan2(c1y - cy1, c1x - cx1);
       const endAngle = Math.atan2(cy2 - c2y, cx2 - c2x);
-      const rStart = Math.min(aRect.width, aRect.height) * 0.42;
-      const rEnd = Math.min(bRect.width, bRect.height) * 0.46;
-      const sx = cx1 + Math.cos(startAngle) * rStart;
-      const sy = cy1 + Math.sin(startAngle) * rStart;
-      const ex = cx2 - Math.cos(endAngle) * rEnd;
-      const ey = cy2 - Math.sin(endAngle) * rEnd;
+      const sux = Math.cos(startAngle);
+      const suy = Math.sin(startAngle);
+      const eux = Math.cos(endAngle);
+      const euy = Math.sin(endAngle);
+      const startGap = compact ? 1.5 : 2.5;
+      const endGap = compact ? 2.5 : 3.0;
+      const rStart = rectEdgeDist(aRect, sux, suy) + startGap;
+      const rEnd = rectEdgeDist(bRect, eux, euy) + endGap;
+      const sx = cx1 + sux * rStart;
+      const sy = cy1 + suy * rStart;
+      const ex = cx2 - eux * rEnd;
+      const ey = cy2 - euy * rEnd;
 
       const isPrimary = activeFrom === mv.before_uid;
       const slotA = state.model.slots[mv.before_uid];
@@ -2801,19 +2882,21 @@ python3 serve.py</pre>
       path.dataset.from = String(mv.before_uid);
       path.dataset.to = String(mv.after_uid);
       path.dataset.primary = String(isPrimary);
+      path.dataset.ex = ex.toFixed(2);
+      path.dataset.ey = ey.toFixed(2);
 
       if (isPrimary) {
         path.setAttribute("stroke", "#e07a38");
-        path.setAttribute("stroke-width", "2.2");
+        path.setAttribute("stroke-width", compact ? "1.8" : "2.1");
         path.setAttribute("stroke-dasharray", "5 3");
         path.setAttribute("filter", "url(#copper-glow)");
         path.setAttribute("marker-end", "url(#arrow-copper)");
         primaryPaths.push(path);
       } else {
         path.setAttribute("stroke", "#f2be62");
-        path.setAttribute("stroke-width", "1.25");
+        path.setAttribute("stroke-width", compact ? "1.15" : "1.25");
         path.setAttribute("stroke-dasharray", "3 3");
-        path.setAttribute("stroke-opacity", filterDimmed ? "0.18" : "0.58");
+        path.setAttribute("stroke-opacity", filterDimmed ? "0.18" : "0.60");
         path.setAttribute("marker-end", "url(#arrow-amber)");
         paths.push(path);
       }

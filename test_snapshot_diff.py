@@ -268,7 +268,7 @@ class StaticPageTest(unittest.TestCase):
         span = recorded["after"]["height"] - recorded["before"]["height"]
         expected_headline = f"{recorded['counts']['uid_replacements']} Subnet UIDs Changed Hands Across {span:,} Blocks"
         self.assertIn(f'<h1 id="headline">{expected_headline}</h1>', page)
-        self.assertIn("FINNEY MAINNET · NETUID 1 · SUBNETWORKN VERIFIED", page)
+        self.assertIn("Finney Mainnet · NetUID 1 · SubnetworkN=256 Verified", page)
         self.assertIn("#9,592,562", page)
         self.assertIn("#9,642,956", page)
         self.assertIn("256/256 Rows Verified", page)

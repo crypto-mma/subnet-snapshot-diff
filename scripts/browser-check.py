@@ -44,9 +44,17 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha):
     page.wait_for_timeout(250)
 
     first = page.evaluate("""() => {
-      function parseRgb(str) {
-        const m = str.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
-        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+      function parseRgba(str) {
+        const m = str.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([0-9.]+))?/);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])] : [0, 0, 0, 1];
+      }
+      function compositeOver(fg, bg) {
+        const a = fg[3];
+        return [
+          Math.round(fg[0] * a + bg[0] * (1 - a)),
+          Math.round(fg[1] * a + bg[1] * (1 - a)),
+          Math.round(fg[2] * a + bg[2] * (1 - a)),
+        ];
       }
       function relLum([r, g, b]) {
         const toLin = (c) => {
@@ -55,9 +63,14 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha):
         };
         return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
       }
-      function contrast(fgStr, bgStr) {
-        const l1 = relLum(parseRgb(fgStr));
-        const l2 = relLum(parseRgb(bgStr));
+      function contrast(fgStr, bgStr, underBgStr) {
+        const under = underBgStr ? parseRgba(underBgStr) : [0, 0, 0, 1];
+        const bgRgba = parseRgba(bgStr);
+        const bgRgb = bgRgba[3] < 1 ? compositeOver(bgRgba, under) : bgRgba.slice(0, 3);
+        const fgRgba = parseRgba(fgStr);
+        const fgRgb = fgRgba[3] < 1 ? compositeOver(fgRgba, bgRgb) : fgRgba.slice(0, 3);
+        const l1 = relLum(fgRgb);
+        const l2 = relLum(bgRgb);
         const hi = Math.max(l1, l2);
         const lo = Math.min(l1, l2);
         return Number(((hi + 0.05) / (lo + 0.05)).toFixed(2));
@@ -88,18 +101,63 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha):
       const exportCs = getComputedStyle(document.querySelector('#export'));
       const metaCs = getComputedStyle(document.querySelector('#hero-meta'));
       const proofCs = getComputedStyle(document.querySelector('#proof-toggle-btn'));
+      const proofHashCs = getComputedStyle(document.querySelector('#proof-sha-short'));
       const cellCs = getComputedStyle(document.querySelector('#uid-matrix-grid .uid-cell.status-unchanged'));
 
-      const arcs = [...document.querySelectorAll('#migration-arcs path[data-from]')].map((p) => ({
-        from: p.dataset.from,
-        to: p.dataset.to,
-        primary: p.dataset.primary === 'true',
-        d: p.getAttribute('d'),
-      }));
+      const boardBox = document.querySelector('#board-wrap').getBoundingClientRect();
+      const arcs = [...document.querySelectorAll('#migration-arcs path[data-from]')].map((p) => {
+        const toCell = document.querySelector(`#uid-matrix-grid .uid-cell[data-uid="${p.dataset.to}"]`);
+        const tr = toCell.getBoundingClientRect();
+        const bLeft = tr.left - boardBox.left;
+        const bRight = tr.right - boardBox.left;
+        const bTop = tr.top - boardBox.top;
+        const bBottom = tr.bottom - boardBox.top;
+        const ex = Number(p.dataset.ex);
+        const ey = Number(p.dataset.ey);
+        const dxOut = Math.max(bLeft - ex, 0, ex - bRight);
+        const dyOut = Math.max(bTop - ey, 0, ey - bBottom);
+        const clearance = Number(Math.hypot(dxOut, dyOut).toFixed(2));
+        return {
+          from: p.dataset.from,
+          to: p.dataset.to,
+          primary: p.dataset.primary === 'true',
+          d: p.getAttribute('d'),
+          ex,
+          ey,
+          clearance,
+        };
+      });
+
+      const ctaHeights = {
+        export: Number(document.querySelector('#export').getBoundingClientRect().height.toFixed(1)),
+        compare: Number(document.querySelector('#compare-toggle').getBoundingClientRect().height.toFixed(1)),
+      };
+      const filterChipHeights = Object.fromEntries(
+        [...document.querySelectorAll('#matrix-filters .filter-btn')].map((b) => [
+          b.dataset.filter,
+          Number(b.getBoundingClientRect().height.toFixed(1)),
+        ])
+      );
+      const teleReidx = document.querySelector('#tele-reindexed').getBoundingClientRect();
+      const telePermits = document.querySelector('#tele-permits').getBoundingClientRect();
+      const teleSepEl = document.querySelector('#tele-sep-line2');
+      const teleSepCs = getComputedStyle(teleSepEl);
+      const teleSepRect = teleSepEl.getBoundingClientRect();
+      const teleGroup2Cs = getComputedStyle(document.querySelector('#tele-group-secondary'));
+      const telemetryLine2 = {
+        sepText: teleSepEl.textContent.trim(),
+        sepDisplay: teleSepCs.display,
+        sepWidth: Number(teleSepRect.width.toFixed(1)),
+        columnGapPx: parseFloat(teleGroup2Cs.columnGap) || 0,
+        horizontalGapPx: Number((telePermits.left - teleReidx.right).toFixed(1)),
+        sameRow: Math.abs(teleReidx.top - telePermits.top) <= 4,
+        sepBetween: teleSepRect.left >= teleReidx.right - 0.5 && teleSepRect.right <= telePermits.left + 0.5,
+      };
 
       return {
         headline: document.querySelector('#headline').textContent.trim(),
         heroMeta: document.querySelector('#hero-meta').textContent.trim(),
+        heroMetaTextTransform: metaCs.textTransform,
         verifiedBadge: document.querySelector('#verified-badge-text').textContent.trim(),
         cells: document.querySelectorAll('#uid-matrix-grid .uid-cell').length,
         changedCells: document.querySelectorAll('#uid-matrix-grid .uid-cell:not(.status-unchanged)').length,
@@ -108,6 +166,9 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha):
         defaultSelected: document.querySelector('#uid-matrix-grid .uid-cell[aria-selected="true"]')?.dataset.uid ?? null,
         defaultPartner: document.querySelector('#uid-matrix-grid .uid-cell.is-partner')?.dataset.uid ?? null,
         arcs,
+        ctaHeights,
+        filterChipHeights,
+        telemetryLine2,
         inspectorTitle: document.querySelector('#inspector-title').textContent.trim(),
         beforeHotkey: document.querySelector('#inspector-before-hotkey').textContent.trim(),
         afterHotkey: document.querySelector('#inspector-after-hotkey').textContent.trim(),
@@ -121,7 +182,8 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha):
           metaOnCanvas: contrast(metaCs.color, bodyCs.backgroundColor),
           textOnCard: contrast(bodyCs.color, cardCs.backgroundColor),
           exportCta: contrast(exportCs.color, exportCs.backgroundColor),
-          proofOnCard: contrast(proofCs.color, cardCs.backgroundColor),
+          proofOnCard: contrast(proofCs.color, proofCs.backgroundColor, cardCs.backgroundColor),
+          proofHashOnSurface: contrast(proofHashCs.color, proofCs.backgroundColor, cardCs.backgroundColor),
           unchangedCell: contrast(cellCs.color, cellCs.backgroundColor),
         },
         scrollWidth: document.documentElement.scrollWidth,
@@ -260,6 +322,8 @@ def failures(name, r, recorded_sha):
     bad = []
     if r["headline"] != "58 Subnet UIDs Changed Hands Across 50,394 Blocks":
         bad.append(f"headline: {r['headline']!r}")
+    if r["heroMeta"] != "Finney Mainnet · NetUID 1 · SubnetworkN=256 Verified" or r["heroMetaTextTransform"] != "none":
+        bad.append(f"heroMeta: {r['heroMeta']!r} (textTransform={r['heroMetaTextTransform']!r})")
     if r["verifiedBadge"] != "256/256 Rows Verified":
         bad.append(f"verifiedBadge: {r['verifiedBadge']!r}")
     if r["cells"] != 256 or r["changedCells"] != 58 or r["swappedCells"] != 52 or r["movedCells"] != 6:
@@ -270,6 +334,9 @@ def failures(name, r, recorded_sha):
     primary_arcs = [[a["from"], a["to"]] for a in r["arcs"] if a["primary"]]
     if sorted(arc_pairs) != sorted(EXPECTED_MOVES) or primary_arcs != [["58", "153"]]:
         bad.append(f"arcs: pairs={arc_pairs} primary={primary_arcs}")
+    for a in r["arcs"]:
+        if a["clearance"] < 1.5:
+            bad.append(f"arc {a['from']}->{a['to']} endpoint overlaps destination tile: clearance={a['clearance']}px")
     if r["beforeHotkey"] != "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4" or r["afterHotkey"] != "5HYz2rgi9JaZjfkd6qcYCQLe2UNccnQ6ivzRK4YjAtC8967f":
         bad.append(f"default hotkeys: {r['beforeHotkey']} / {r['afterHotkey']}")
     if r["proofShaDigest"] != recorded_sha or "Verified" not in r["proofShaStatus"]:
@@ -305,8 +372,18 @@ def failures(name, r, recorded_sha):
                 bad.append(f"desktop topbar {item_key} height={h} (>38)")
             if ws != "nowrap":
                 bad.append(f"desktop topbar {item_key} whiteSpace={ws}")
+    if name == "mobile":
+        for cta_key, h in r["ctaHeights"].items():
+            if h < 48.0:
+                bad.append(f"mobile CTA {cta_key} height={h} (<48)")
+        for chip_key, h in r["filterChipHeights"].items():
+            if h < 36.0:
+                bad.append(f"mobile filter chip {chip_key} height={h} (<36)")
+        tl2 = r["telemetryLine2"]
+        if not (tl2["sepDisplay"] != "none" and tl2["sepText"] == "·" and tl2["sepWidth"] > 0 and tl2["columnGapPx"] >= 12 and tl2["sameRow"] and tl2["sepBetween"]):
+            bad.append(f"mobile telemetry line 2 spacing/separator: {tl2}")
     c = r["contrast"]
-    if c["bodyOnCanvas"] < 7.0 or c["exportCta"] < 6.5 or c["textOnCard"] < 7.0:
+    if c["bodyOnCanvas"] < 7.0 or c["exportCta"] < 6.5 or c["textOnCard"] < 7.0 or c["proofHashOnSurface"] < 7.0:
         bad.append(f"contrast below target: {c}")
     if r["document_requests"] != 1:
         bad.append(f"document_requests: {r['document_requests']}")
