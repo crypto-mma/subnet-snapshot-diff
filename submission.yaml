@@ -1,6 +1,5 @@
 # Bittensor Global Hackathon 2026 submission metadata.
 # Plain YAML subset (mappings, scalar lists, scalars) so scripts/submit-check.py can read it without dependencies.
-# Before the strict check, replace both demo_video values with the YouTube URL and its visibility (public or unlisted).
 schema: 1
 event: Bittensor Global Hackathon 2026
 track: Track 2 Tools & Infrastructure
@@ -16,8 +15,10 @@ live_demo:
   url: https://crypto-mma.github.io/subnet-snapshot-diff/
   backend_required: false
 demo_video:
-  url: pending_youtube_upload
-  status: pending_youtube_upload
+  url: https://youtu.be/bsvp_kijUeA
+  status: unlisted
+  duration: "2:02"
+  duration_seconds: 122
 thumbnail: docs/thumbnail-1280x720.png
 artifacts:
   - index.html

@@ -6,6 +6,8 @@ Compare who held each UID of a Bittensor subnet at two finalized Finney blocks. 
 
 **Live page:** https://crypto-mma.github.io/subnet-snapshot-diff/ (static, opens on the recorded Finney diff with no backend)
 
+**Demo video:** https://youtu.be/bsvp_kijUeA (2:02 walkthrough)
+
 ## Recorded result: Finney NetUID 1
 
 > Between block #9,592,562 and #9,642,956, 58 of 256 UIDs on NetUID 1 changed hands. No validator permit changed.
