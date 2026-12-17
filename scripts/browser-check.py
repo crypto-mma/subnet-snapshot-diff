@@ -37,7 +37,7 @@ def measure_board_arcs(page, container_selector):
         const clipRectEl = cell.querySelector('clipPath rect') || cell.querySelector('rect');
         const visualEl = cell.querySelector('g[clip-path]') || cell.querySelector('rect');
         const cellRect = visualEl.getBoundingClientRect();
-        const textEl = cell.querySelector('text');
+        const textEl = cell.querySelector('text') || svg.querySelector(`text[data-uid="${toUid}"]`);
         const textRect = textEl ? textEl.getBoundingClientRect() : null;
         const poly = g.querySelector('polygon');
         const polyRect = poly.getBoundingClientRect();
@@ -159,6 +159,9 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha, 
         });
       }
 
+      const mbarEl = document.querySelector('.mbar');
+      const mbarBefore = mbarEl ? getComputedStyle(mbarEl, '::before') : null;
+
       return {
         headline: document.querySelector('#headline').textContent.trim(),
         netChip: document.querySelector('#net-chip').textContent.trim(),
@@ -170,6 +173,11 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha, 
         cardProofShort: document.querySelector('#card-proof-short').textContent.trim(),
         primaryControls,
         minControlHeight: Math.min(...primaryControls.map((c) => c.height)),
+        mobileFade: mbarBefore ? {
+          height: mbarBefore.height,
+          pointerEvents: mbarBefore.pointerEvents,
+          backgroundImage: mbarBefore.backgroundImage,
+        } : null,
         contrast: {
           bodyOnCanvas: contrast(bodyCs.color, bodyCs.backgroundColor),
           subOnCard: contrast(subCs.color, cardCs.backgroundColor),
@@ -193,6 +201,17 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha, 
     page.wait_for_timeout(250)
     drawer_board_overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
     drawer_arcs = measure_board_arcs(page, "#drawer-board-well")
+    drawer_board_meta = page.evaluate("""() => {
+      const svg = document.querySelector('#drawer-board-well svg.board');
+      const children = svg ? [...svg.children] : [];
+      const lastArcIdx = children.reduce((acc, el, i) => (el.classList.contains('arc-layer') ? i : acc), -1);
+      const labelsIdx = children.findIndex((el) => el.classList.contains('board-labels'));
+      const movedLabel = document.querySelector('#board-filters button[data-board-filter="moved"]')?.textContent.trim() ?? '';
+      return {
+        movedChipLabel: movedLabel,
+        labelsAboveArcs: lastArcIdx >= 0 && labelsIdx > lastArcIdx,
+      };
+    }""")
     if name == "desktop":
         page.screenshot(path=str(out / f"{prefix}drawer-board-desktop-1440x900.png"), full_page=False)
 
@@ -260,6 +279,8 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha, 
     result["drawer_board"] = {
         "overflow": drawer_board_overflow,
         "arcs": drawer_arcs,
+        "moved_chip_label": drawer_board_meta["movedChipLabel"],
+        "labels_above_arcs": drawer_board_meta["labelsAboveArcs"],
         "filters": board_filters,
         "default_inspector": default_inspector,
         "copy_feedback": copy_hotkey_feedback,
@@ -274,6 +295,16 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha, 
     page.click("#tab-changes")
     page.wait_for_timeout(150)
     changes_overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+    changes_meta = page.evaluate("""() => {
+      const movedChipLabel = document.querySelector('#changes-filters button[data-changes-filter="moved"]')?.textContent.trim() ?? '';
+      const wrappedRows = [...document.querySelectorAll('#drawer-ledger .lrow .lstory')]
+        .filter((el) => {
+          const lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
+          return el.getBoundingClientRect().height > lh * 1.4;
+        })
+        .map((el) => ({ uid: el.closest('.lrow')?.dataset.uid, text: el.textContent.trim() }));
+      return { movedChipLabel, wrappedRows };
+    }""")
     if name == "desktop":
         page.screenshot(path=str(out / f"{prefix}drawer-changes-desktop-1440x900.png"), full_page=False)
 
@@ -294,6 +325,8 @@ def check_viewport(browser, url, name, size, out, recorded_bytes, recorded_sha, 
 
     result["drawer_changes"] = {
         "overflow": changes_overflow,
+        "moved_chip_label": changes_meta["movedChipLabel"],
+        "wrapped_rows": changes_meta["wrappedRows"],
         "counts": changes_counts,
         "first_six_uids": first_six_uids,
         "permits_empty": permits_empty,
@@ -441,6 +474,10 @@ def failures(name, r, recorded_sha):
     db = r["drawer_board"]
     if db["overflow"] != 0:
         bad.append(f"drawer board overflow={db['overflow']}")
+    if db["moved_chip_label"] != "Moved 3":
+        bad.append(f"board moved chip label: {db['moved_chip_label']!r}")
+    if not db["labels_above_arcs"]:
+        bad.append("board labels are not rendered above move arrows")
     if db["filters"] != {"all": 58, "joined": 55, "left": 55, "moved": 6}:
         bad.append(f"board filters: {db['filters']}")
     if db["default_inspector"]["title"] != "UID 58" or db["default_inspector"]["beforeHotkey"] != "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4":
@@ -461,6 +498,10 @@ def failures(name, r, recorded_sha):
     dc = r["drawer_changes"]
     if dc["overflow"] != 0:
         bad.append(f"drawer changes overflow={dc['overflow']}")
+    if dc["moved_chip_label"] != "Moved 3":
+        bad.append(f"changes moved chip label: {dc['moved_chip_label']!r}")
+    if name == "desktop" and dc["wrapped_rows"]:
+        bad.append(f"changes wrapped rows on desktop: {dc['wrapped_rows']}")
     if dc["counts"] != {"all": 58, "joined": 55, "left": 55, "moved": 6, "permits": 0}:
         bad.append(f"changes filters: {dc['counts']}")
     if dc["first_six_uids"] != [58, 153, 80, 164, 89, 127]:
@@ -488,6 +529,11 @@ def failures(name, r, recorded_sha):
     sim = r["simulation"]
     if not (sim["visible"] and sim["hatch"] and sim["real_metrics_unchanged"] and sim["title"] == "Simulated scenario, not chain data" and sim["overflow"] == 0):
         bad.append(f"simulation: {sim}")
+
+    if name == "mobile":
+        mf = r.get("mobileFade") or {}
+        if mf.get("height") != "24px" or mf.get("pointerEvents") != "none" or "linear-gradient" not in (mf.get("backgroundImage") or ""):
+            bad.append(f"mobile 24px fade invalid: {mf}")
 
     if r["scrollWidth"] != r["innerWidth"] or r["overflow_after_interaction"] != 0:
         bad.append(f"horizontal overflow: scrollWidth={r['scrollWidth']} innerWidth={r['innerWidth']} after={r['overflow_after_interaction']}")

@@ -304,6 +304,10 @@ class StaticPageTest(unittest.TestCase):
             "data-tab=\"proof\"",
             "data-board-filter=\"moved\"",
             "data-changes-filter=\"permits\"",
+            "<span>Moved 3</span>",
+            "Moved to UID 153, new hotkey joined",
+            "board-labels",
+            ".mbar::before",
             "crypto.subtle.digest",
             "findEndT",
             "rectOutsideDist",
@@ -329,6 +333,7 @@ class StaticPageTest(unittest.TestCase):
             "cdn.tailwindcss.com",
             "fonts.googleapis.com",
             "256/256 Rows Verified",
+            "Moved 6",
         ):
             self.assertNotIn(fake, page)
 
