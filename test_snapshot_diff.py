@@ -265,13 +265,17 @@ class StaticPageTest(unittest.TestCase):
     def test_static_markup_carries_the_verdict_before_scripts_run(self):
         page = PAGE.read_text(encoding="utf-8")
         recorded = json.loads(DIFF.read_text(encoding="utf-8"))
-        span = recorded["after"]["height"] - recorded["before"]["height"]
-        expected_headline = f"{recorded['counts']['uid_replacements']} Subnet UIDs Changed Hands Across {span:,} Blocks"
-        self.assertIn(f'<h1 id="headline">{expected_headline}</h1>', page)
-        self.assertIn("Finney Mainnet · NetUID 1 · SubnetworkN=256 Verified", page)
+        headline_match = re.search(r'<h1 id="headline">(.*?)</h1>', page, re.S)
+        self.assertIsNotNone(headline_match)
+        headline_text = re.sub(r"<[^>]+>", "", headline_match.group(1)).strip()
+        expected_headline = f"{recorded['counts']['uid_replacements']} of {recorded['before']['rows']} UIDs changed hands."
+        self.assertEqual(headline_text, expected_headline)
+        self.assertIn("Finney · NetUID 1", page)
         self.assertIn("#9,592,562", page)
         self.assertIn("#9,642,956", page)
-        self.assertIn("256/256 Rows Verified", page)
+        self.assertIn("256 rows at each block", page)
+        self.assertIn("matching SubnetworkN", page)
+        self.assertIn("No validator permit changed.", page)
         metrics = dict(re.findall(r'data-metric="([a-z_]+)">(\d+)<', page))
         self.assertEqual(metrics, {
             "uid_replacements": "58",
@@ -282,20 +286,32 @@ class StaticPageTest(unittest.TestCase):
             "validator_permit_changes": "0",
         })
 
-    def test_stitch_explorer_views_and_zero_fake_data(self):
+    def test_clear_ledger_views_tokens_and_zero_fake_data(self):
         page = PAGE.read_text(encoding="utf-8")
         for required in (
-            "UID Diff Matrix",
-            "Churn Ledger",
-            "Snapshot Integrity",
-            "16×16 UID State Matrix",
-            '<h2 id="inspector-title">UID #58</h2>',
-            "SHA-256 SNAPSHOT PROOF VERIFIED",
+            "Evidence details",
+            "Churn ledger",
+            "Snapshot integrity",
+            "Export evidence JSON",
+            "Compare other blocks",
+            "Show simulated scenario",
+            "Simulated scenario, not chain data",
             "5DPhsT8oKLYskJrR8q82DJJPSQymuuJwDu6ihqQbboVF5sv4",
             "5HYz2rgi9JaZjfkd6qcYCQLe2UNccnQ6ivzRK4YjAtC8967f",
-            "Simulated scenario, not chain data",
-            "#0b0e14",
-            "#e07a38",
+            "6c37965c187c8e1ffd9bf608b03ae82ea677d79374f9e5553653135713c02db2",
+            "data-tab=\"board\"",
+            "data-tab=\"changes\"",
+            "data-tab=\"proof\"",
+            "data-board-filter=\"moved\"",
+            "data-changes-filter=\"permits\"",
+            "crypto.subtle.digest",
+            "findEndT",
+            "rectOutsideDist",
+            "#F3F4F2",
+            "#B5561D",
+            "#0B7364",
+            "#C2352B",
+            "#2F5BD0",
         ):
             self.assertIn(required, page)
         for fake in (
@@ -312,6 +328,7 @@ class StaticPageTest(unittest.TestCase):
             "0x8f4e2b91c0d7a3e6f5129a8b4c7d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f70819",
             "cdn.tailwindcss.com",
             "fonts.googleapis.com",
+            "256/256 Rows Verified",
         ):
             self.assertNotIn(fake, page)
 

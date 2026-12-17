@@ -180,11 +180,15 @@ def main():
         and slots.get("after") == [[r["hotkey"], r["validator_permit"]] for r in snap_pair["after"]["rows"]]
     )
     check.expect(slots_ok, "index.html embeds all 256 real snapshot slots unchanged")
-    span = after["height"] - before["height"]
-    stitch_headline = f"{counts['uid_replacements']} Subnet UIDs Changed Hands Across {span:,} Blocks"
-    check.expect(f'<h1 id="headline">{stitch_headline}</h1>' in page, "index.html static headline matches the diff")
+    headline_match = re.search(r'<h1 id="headline">(.*?)</h1>', page, re.S)
+    headline_text = re.sub(r"<[^>]+>", "", headline_match.group(1)).strip() if headline_match else ""
+    expected_headline = f"{counts['uid_replacements']} of {before['rows']} UIDs changed hands."
+    check.expect(headline_text == expected_headline, "index.html static headline matches the diff")
     check.expect(f"#{before['height']:,}" in page and f"#{after['height']:,}" in page, "index.html carries both block heights")
-    check.expect(f"{before['rows']}/{after['rows']} Rows Verified" in page, "index.html carries row verification badge")
+    check.expect(
+        f"{before['rows']} rows at each block" in page and "matching SubnetworkN" in page,
+        "index.html carries SubnetworkN row verification copy",
+    )
     static_metrics = dict(re.findall(r'data-metric="([a-z_]+)">(\d+)<', page))
     expected_metrics = {
         "uid_replacements": str(counts["uid_replacements"]),

@@ -27,7 +27,7 @@ Captured 2026-12-03 17:58 UTC from `wss://archive.chain.opentensor.ai:443`. Chan
 
 ## Browser
 
-The page draws all 256 UIDs as a 16x16 board. Each changed cell is split on the diagonal: the top-left triangle is the earlier holder, the bottom-right the later one (red left, teal joined, umber moved UID). Selecting a moved UID draws a line to the slot its hotkey moved to.
+The page draws all 256 UIDs as a 16x16 board. Each changed cell is split on the diagonal: the top-left triangle is the earlier holder, the bottom-right the later one (red left, teal joined, blue moved UID). Selecting a moved UID highlights the arc to the slot its hotkey moved to.
 
 - Click a cell or a row to see full SS58 hotkeys with copy buttons. Arrow keys, Enter, and Esc work on the board.
 - Filter by joined, left, moved, or permit changes.
